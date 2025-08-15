@@ -1,0 +1,63 @@
+<div class="calculator-container">
+  <h1>Calculadora de Precios</h1>
+  
+  <div class="calculator-form">
+    <div class="form-group">
+      <label for="productName">Producto:</label>
+      <input 
+        type="text" 
+        id="productName" 
+        [(ngModel)]="productName" 
+        placeholder="Nombre del producto"
+        class="form-input">
+    </div>
+
+    <div class="form-group">
+      <label for="price">Precio Base ($):</label>
+      <input 
+        type="number" 
+        id="price" 
+        [(ngModel)]="basePrice" 
+        placeholder="0.00"
+        class="form-input"
+        min="0"
+        step="0.01">
+    </div>
+
+    <div class="form-group">
+      <label for="tax">Impuesto (%):</label>
+      <input 
+        type="number" 
+        id="tax" 
+        [(ngModel)]="taxRate" 
+        placeholder="16"
+        class="form-input"
+        min="0"
+        max="100"
+        step="0.1">
+    </div>
+
+    <div class="form-group">
+      <label for="discount">Descuento (%):</label>
+      <input 
+        type="number" 
+        id="discount" 
+        [(ngModel)]="discountRate" 
+        placeholder="0"
+        class="form-input"
+        min="0"
+        max="100"
+        step="0.1">
+    </div>
+
+    <button (click)="calculatePrice()" class="calculate-btn">
+      Calcular Precio Final
+    </button>
+
+    <div class="result" *ngIf="finalPrice !== null">
+      <h3>Precio Final: ${{ finalPrice.toFixed(2) }}</h3>
+      <p>Impuesto: ${{ taxAmount.toFixed(2) }}</p>
+      <p>Descuento: ${{ discountAmount.toFixed(2) }}</p>
+    </div>
+  </div>
+</div>
